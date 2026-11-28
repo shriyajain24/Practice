@@ -1,0 +1,243 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Vision College Workspace{% endblock %}</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#0d1117] text-white caret-transparent [&_input]:caret-white [&_textarea]:caret-white">
+
+    <header class="flex items-center justify-between bg-[#11161c] border-b border-gray-600 pl-20 pr-3 sm:px-4 h-14 fixed top-0 left-0 w-full z-30 select-none transition-all duration-300">
+        <div class="ml-auto flex items-center gap-3 sm:gap-5">
+            <div class="relative w-40 sm:w-60">
+                <i data-lucide="search" class="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></i>
+                <input type="search" placeholder="Search anything..."
+                    class="bg-[#0d1117] border border-gray-700 rounded-lg py-1 w-full pl-8 sm:pl-9 pr-2 sm:pr-3 text-xs sm:text-sm text-white caret-white select-text outline-none focus:border-green-500">
+            </div>
+
+            <button class="relative p-1.5 sm:p-2 rounded-lg text-gray-400 hover:bg-gray-800 hover:text-white transition">
+                <i data-lucide="bell-ring" class="w-5 h-5"></i>
+                <span class="absolute top-0.5 right-0.5 bg-green-600 text-white text-[10px] font-semibold rounded-full w-4 h-4 flex items-center justify-center">
+                    2
+                </span>
+            </button>
+
+            <div class="flex items-center gap-3">
+                <div class="w-7 h-7 rounded-full bg-gray-500 flex items-center justify-center text-white font-semibold">
+                    <i data-lucide="user" class="shrink-0 h-5 w-5"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <aside id="sidebar"
+        class="bg-[#11161c] border-r border-gray-600 fixed left-0 top-0 h-screen overflow-visible [&::-webkit-scrollbar]:hidden w-16 text-white z-40 select-none transition-all duration-300">
+
+        <button id="logobtn" class="flex items-center gap-4 px-3 h-14 w-full cursor-pointer">
+            <svg class="ml-2 shrink-0" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 12 21 A5 5 0 0 1 16 19" />
+                <path d="M 12 5 A5 5 0 0 0 8 3" />
+                <path d="M 16 19 L 20.001 19" />
+                <path d="M 16 3.002 A5 5 0 0 0 12 5" />
+                <path d="M 2 17 A2 2 0 0 0 3.999 19" />
+                <path d="M 2 5 L 2 17" />
+                <path d="M 20.001 19 A2 2 0 0 0 22 17" />
+                <path d="M 20.001 3 L 16 3.002" />
+                <path d="M 22 17 L 22 5" />
+                <path d="M 3.999 19 L 8 19" />
+                <path d="M 4 3 A2 2 0 0 0 2 5" />
+                <path d="M 8 19 A5 5 0 0 1 12 21" />
+                <path d="M 8 3 L 4 3" />
+                <path d="M12 5v16" />
+                <path d="M22 5 A2 2 0 0 0 20.001 3" />
+            </svg>
+            <div class="flex flex-col gap-0 text-left sidebar-label hidden whitespace-nowrap">
+                <span class="text-white font-bold text-xl leading-none">
+                    Vision<span class="text-green-500 text-xl font-bold">.</span>
+                </span>
+            </div>
+        </button>
+
+        <hr class="border-gray-600">
+
+        <h1 class="font-mono text-xs ml-5 pt-4 pb-1 text-gray-500 leading-none font-bold sidebar-label hidden whitespace-nowrap">
+            WORKSPACE
+        </h1>
+
+        <nav class="flex flex-col mt-1 gap-0.5">
+            <a href="#overview" class="group relative flex items-center gap-2 p-2 pl-5 text-gray-400 hover:bg-gray-800 hover:text-white">
+                <i data-lucide="layout-grid" class="w-5 h-5 shrink-0"></i>
+                <span class="sidebar-tooltip pointer-events-none z-50 absolute left-full ml-3 top-1/2 -translate-y-1/2 hidden group-hover:block whitespace-nowrap rounded-md bg-gray-700 px-3 py-1.5 text-sm text-white shadow-lg">
+                    Overview
+                </span>
+                <span class="sidebar-label hidden whitespace-nowrap text-sm">Overview</span>
+            </a>
+
+            {% if request.user.role == 'admin' %}
+            <a href="#people-access" class="group relative flex items-center gap-2 p-2 pl-5 text-gray-400 hover:bg-gray-800 hover:text-white">
+                <i data-lucide="users" class="w-5 h-5 shrink-0"></i>
+                <span class="sidebar-tooltip pointer-events-none z-50 absolute left-full ml-3 top-1/2 -translate-y-1/2 hidden group-hover:block whitespace-nowrap rounded-md bg-gray-700 px-3 py-1.5 text-sm text-white shadow-lg">
+                    People & access
+                </span>
+                <span class="sidebar-label hidden whitespace-nowrap text-sm">People & access</span>
+            </a>
+            {% endif %}
+
+            <a href="#courses" class="group relative flex items-center gap-2 p-2 pl-5 text-gray-400 hover:bg-gray-800 hover:text-white">
+                <i data-lucide="book-open" class="w-5 h-5 shrink-0"></i>
+                <span class="sidebar-tooltip pointer-events-none z-50 absolute left-full ml-3 top-1/2 -translate-y-1/2 hidden group-hover:block whitespace-nowrap rounded-md bg-gray-700 px-3 py-1.5 text-sm text-white shadow-lg">
+                    Courses
+                </span>
+                <span class="sidebar-label hidden whitespace-nowrap text-sm">Courses</span>
+            </a>
+
+            <a href="#attendance" class="group relative flex items-center gap-2 p-2 pl-5 text-gray-400 hover:bg-gray-800 hover:text-white">
+                <i data-lucide="calendar-check" class="w-5 h-5 shrink-0"></i>
+                <span class="sidebar-tooltip pointer-events-none z-50 absolute left-full ml-3 top-1/2 -translate-y-1/2 hidden group-hover:block whitespace-nowrap rounded-md bg-gray-700 px-3 py-1.5 text-sm text-white shadow-lg">
+                    Attendance
+                </span>
+                <span class="sidebar-label hidden whitespace-nowrap text-sm">Attendance</span>
+            </a>
+
+            <a href="#assignments" class="group relative flex items-center gap-2 p-2 pl-5 text-gray-400 hover:bg-gray-800 hover:text-white">
+                <i data-lucide="notebook-pen" class="w-5 h-5 shrink-0"></i>
+                <span class="sidebar-tooltip pointer-events-none z-50 absolute left-full ml-3 top-1/2 -translate-y-1/2 hidden group-hover:block whitespace-nowrap rounded-md bg-gray-700 px-3 py-1.5 text-sm text-white shadow-lg">
+                    Assignments
+                </span>
+                <span class="sidebar-label hidden whitespace-nowrap text-sm">Assignments</span>
+            </a>
+
+            <a href="#quizzes" class="group relative flex items-center gap-2 p-2 pl-5 text-gray-400 hover:bg-gray-800 hover:text-white">
+                <i data-lucide="square-text" class="w-5 h-5 shrink-0"></i>
+                <span class="sidebar-tooltip pointer-events-none z-50 absolute left-full ml-3 top-1/2 -translate-y-1/2 hidden group-hover:block whitespace-nowrap rounded-md bg-gray-700 px-3 py-1.5 text-sm text-white shadow-lg">
+                    Quizzes
+                </span>
+                <span class="sidebar-label hidden whitespace-nowrap text-sm">Quizzes</span>
+            </a>
+
+            <a href="#resource-library" class="group relative flex items-center gap-2 p-2 pl-5 text-gray-400 hover:bg-gray-800 hover:text-white">
+                <i data-lucide="folder" class="w-5 h-5 shrink-0"></i>
+                <span class="sidebar-tooltip pointer-events-none z-50 absolute left-full ml-3 top-1/2 -translate-y-1/2 hidden group-hover:block whitespace-nowrap rounded-md bg-gray-700 px-3 py-1.5 text-sm text-white shadow-lg">
+                    Resource library
+                </span>
+                <span class="sidebar-label hidden whitespace-nowrap text-sm">Resource library</span>
+            </a>
+
+            <a href="#live-classes" class="group relative flex items-center gap-2 p-2 pl-5 text-gray-400 hover:bg-gray-800 hover:text-white">
+                <i data-lucide="video" class="w-5 h-5 shrink-0"></i>
+                <span class="sidebar-tooltip pointer-events-none z-50 absolute left-full ml-3 top-1/2 -translate-y-1/2 hidden group-hover:block whitespace-nowrap rounded-md bg-gray-700 px-3 py-1.5 text-sm text-white shadow-lg">
+                    Live classes
+                </span>
+                <span class="sidebar-label hidden whitespace-nowrap text-sm">Live classes</span>
+            </a>
+
+            <h1 class="font-mono text-xs ml-5 pt-4 pb-1 text-gray-500 leading-none font-bold sidebar-label hidden whitespace-nowrap">
+                CAMPUS
+            </h1>
+
+            <a href="#announcements" class="group relative flex items-center gap-2 p-2 pl-5 text-gray-400 hover:bg-gray-800 hover:text-white">
+                <i data-lucide="bell-ring" class="w-5 h-5 shrink-0"></i>
+                <span class="sidebar-tooltip pointer-events-none z-50 absolute left-full ml-3 top-1/2 -translate-y-1/2 hidden group-hover:block whitespace-nowrap rounded-md bg-gray-700 px-3 py-1.5 text-sm text-white shadow-lg">
+                    Announcements
+                </span>
+                <span class="sidebar-label hidden whitespace-nowrap text-sm">Announcements</span>
+            </a>
+
+            {% if request.user.role == 'admin' or request.user.role == 'student' %}
+            <a href="#career-center" class="group relative flex items-center gap-2 p-2 pl-5 text-gray-400 hover:bg-gray-800 hover:text-white">
+                <i data-lucide="briefcase-business" class="w-5 h-5 shrink-0"></i>
+                <span class="sidebar-tooltip pointer-events-none z-50 absolute left-full ml-3 top-1/2 -translate-y-1/2 hidden group-hover:block whitespace-nowrap rounded-md bg-gray-700 px-3 py-1.5 text-sm text-white shadow-lg">
+                    Career center
+                </span>
+                <span class="sidebar-label hidden whitespace-nowrap text-sm">Career center</span>
+            </a>
+            {% endif %}
+
+            <a href="#leave-requests" class="group relative flex items-center gap-2 p-2 pl-5 text-gray-400 hover:bg-gray-800 hover:text-white">
+                <i data-lucide="rotate-ccw-clock" class="w-5 h-5 shrink-0"></i>
+                <span class="sidebar-tooltip pointer-events-none z-50 absolute left-full ml-3 top-1/2 -translate-y-1/2 hidden group-hover:block whitespace-nowrap rounded-md bg-gray-700 px-3 py-1.5 text-sm text-white shadow-lg">
+                    Leave requests
+                </span>
+                <span class="sidebar-label hidden whitespace-nowrap text-sm">Leave requests</span>
+            </a>
+
+            {% if request.user.role == 'admin' or request.user.role == 'faculty' %}
+            <a href="#reports-insights" class="group relative flex items-center gap-2 p-2 pl-5 text-gray-400 hover:bg-gray-800 hover:text-white">
+                <i data-lucide="chart-line" class="w-5 h-5 shrink-0"></i>
+                <span class="sidebar-tooltip pointer-events-none z-50 absolute left-full ml-3 top-1/2 -translate-y-1/2 hidden group-hover:block whitespace-nowrap rounded-md bg-gray-700 px-3 py-1.5 text-sm text-white shadow-lg">
+                    Reports & insights
+                </span>
+                <span class="sidebar-label hidden whitespace-nowrap text-sm">Reports & insights</span>
+            </a>
+            {% endif %}
+
+            {% if request.user.role == 'admin' %}
+            <a href="#activity-log" class="group relative flex items-center gap-2 p-2 pl-5 text-gray-400 hover:bg-gray-800 hover:text-white">
+                <i data-lucide="shield-check" class="w-5 h-5 shrink-0"></i>
+                <span class="sidebar-tooltip pointer-events-none z-50 absolute left-full ml-3 top-1/2 -translate-y-1/2 hidden group-hover:block whitespace-nowrap rounded-md bg-gray-700 px-3 py-1.5 text-sm text-white shadow-lg">
+                    Activity log
+                </span>
+                <span class="sidebar-label hidden whitespace-nowrap text-sm">Activity log</span>
+            </a>
+            {% endif %}
+
+            <a href="#settings" class="group relative flex items-center gap-2 p-2 pl-5 text-gray-400 hover:bg-gray-800 hover:text-white">
+                <i data-lucide="settings" class="w-5 h-5 shrink-0"></i>
+                <span class="sidebar-tooltip pointer-events-none z-50 absolute left-full ml-3 top-1/2 -translate-y-1/2 hidden group-hover:block whitespace-nowrap rounded-md bg-gray-700 px-3 py-1.5 text-sm text-white shadow-lg">
+                    Settings
+                </span>
+                <span class="sidebar-label hidden whitespace-nowrap text-sm">Settings</span>
+            </a>
+        </nav>
+    </aside>
+
+    <div id="main-wrapper" class="ml-16 pt-14 min-h-screen flex flex-col transition-all duration-300">
+        <main class="flex-1 p-6">
+            {% block content %}
+            {% endblock %}
+        </main>
+
+        {% block footer %}
+        {% endblock %}
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const sidebar = document.getElementById("sidebar");
+        const mainWrapper = document.getElementById("main-wrapper");
+        const logobtn = document.getElementById("logobtn");
+        const labels = document.querySelectorAll(".sidebar-label");
+        const tooltips = document.querySelectorAll(".sidebar-tooltip");
+
+        let isOpen = false;
+
+        logobtn.addEventListener("click", () => {
+            isOpen = !isOpen;
+
+            sidebar.classList.toggle("w-16", !isOpen);
+            sidebar.classList.toggle("w-56", isOpen);
+
+            mainWrapper.classList.toggle("ml-16", !isOpen);
+            mainWrapper.classList.toggle("ml-56", isOpen);
+
+            labels.forEach(label => {
+                label.classList.toggle("hidden", !isOpen);
+            });
+
+            tooltips.forEach(t => {
+                t.classList.toggle("group-hover:block", !isOpen);
+            });
+        });
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

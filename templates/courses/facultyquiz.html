@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz Faculty</title>
+
+    <!-- HTMX -->
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+
+    <!-- CSS -->
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0d1117;
+            color: #e6edf3;
+            font-family: Arial, sans-serif;
+            padding: 32px 20px;
+        }
+
+        .quiz-wrapper {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #f0f6fc;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #8b949e;
+            font-size: 13px;
+        }
+
+        .quiz-panel {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        label {
+            display: block;
+            color: #c9d1d9;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            height: 42px;
+            background: #0d1117;
+            color: #e6edf3;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 10px 12px;
+            font-size: 13px;
+            outline: none;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #6e7681;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #388bfd;
+            box-shadow: 0 0 0 2px #1f6feb30;
+        }
+
+        textarea {
+            height: 90px;
+            resize: vertical;
+            font-family: Arial, sans-serif;
+        }
+
+        .question-heading {
+            margin-top: 30px;
+            margin-bottom: 18px;
+        }
+
+        .question-heading h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .question-heading p {
+            color: #8b949e;
+            font-size: 12px;
+        }
+
+        .question-box {
+            background: #111820;
+            border: 1px solid #30363d;
+            padding: 18px;
+            border-radius: 7px;
+            margin-bottom: 16px;
+        }
+
+        .question-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .question-top h4 {
+            font-size: 14px;
+        }
+
+        .question-top span {
+            background: #21262d;
+            border: 1px solid #30363d;
+            color: #8b949e;
+            border-radius: 5px;
+            padding: 5px 9px;
+            font-size: 11px;
+        }
+
+        .option-item {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .option-item span {
+            min-width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #21262d;
+            border: 1px solid #30363d;
+            border-radius: 5px;
+            color: #c9d1d9;
+            font-size: 12px;
+        }
+
+        .add-question {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            background: #21262d;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            color: #c9d1d9;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .add-question:hover {
+            background: #30363d;
+        }
+
+        .add-question span {
+            color: #58a6ff;
+            font-size: 19px;
+        }
+
+        .bottom-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            border-top: 1px solid #30363d;
+            padding-top: 20px;
+            margin-top: 28px;
+        }
+
+        .bottom-actions button {
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .cancel-btn {
+            background: #21262d;
+            border: 1px solid #30363d;
+            color: #c9d1d9;
+        }
+
+        .publish-btn {
+            background: #238636;
+            border: 1px solid #238636;
+            color: white;
+        }
+
+        .publish-btn:hover {
+            background: #2ea043;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 18px 12px;
+            }
+
+            .quiz-panel {
+                padding: 16px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="quiz-wrapper">
+
+        <div class="page-heading">
+            <h2>Create quiz</h2>
+            <p>Simply create your quiz and manage questions.</p>
+        </div>
+
+        <div class="quiz-panel">
+
+            <form hx-post="/quiz/create"
+                  hx-target="#quiz-result"
+                  hx-swap="innerHTML">
+
+                <div class="form-group">
+                    <label>Course:</label>
+                    <select name="course">
+                        <option value="">Select Subject</option>
+                        <option>C</option>
+                        <option>C++</option>
+                        <option>Data Structure</option>
+                        <option>Operating System</option>
+                        <option>DBMS</option>
+                        <option>Computer networks</option>
+                        <option>ITPC</option>
+                        <option>Java</option>
+                        <option>Web Development</option>
+                        <option>COA</option>
+                        <option>Software Engineering</option>
+                        <option>Python</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Title:</label>
+                    <input type="text" name="title"
+                           placeholder="Enter quiz title">
+                </div>
+
+                <div class="form-group">
+                    <label>Description:</label>
+                    <textarea name="description"
+                              placeholder="Enter description"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Class at:</label>
+                    <input type="datetime-local" name="class_at">
+                </div>
+
+                <div class="question-heading">
+                    <h3>Quiz questions</h3>
+                    <p>Add questions, options and select correct answers.</p>
+                </div>
+
+                <div id="question-container">
+
+                    <div class="question-box">
+
+                        <div class="question-top">
+                            <h4>Question 1</h4>
+                            <span>01</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Question:</label>
+                            <input name="questions[0][question]"
+                                   placeholder="Enter question">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Options:</label>
+
+                            <div class="option-item">
+                                <span>A</span>
+                                <input name="questions[0][a]"
+                                       placeholder="Enter option A">
+                            </div>
+
+                            <div class="option-item">
+                                <span>B</span>
+                                <input name="questions[0][b]"
+                                       placeholder="Enter option B">
+                            </div>
+
+                            <div class="option-item">
+                                <span>C</span>
+                                <input name="questions[0][c]"
+                                       placeholder="Enter option C">
+                            </div>
+
+                            <div class="option-item">
+                                <span>D</span>
+                                <input name="questions[0][d]"
+                                       placeholder="Enter option D">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Correct answer:</label>
+                            <select name="questions[0][correct]">
+                                <option value="">Select correct answer</option>
+                                <option value="A">Option A</option>
+                                <option value="B">Option B</option>
+                                <option value="C">Option C</option>
+                                <option value="D">Option D</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <button type="button"
+                        class="add-question"
+                        hx-get="/quiz/question/new"
+                        hx-target="#question-container"
+                        hx-swap="beforeend">
+                    <span>+</span> Add Question
+                </button>
+
+                <div id="quiz-result"></div>
+
+                <div class="bottom-actions">
+
+                    <button type="reset" class="cancel-btn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="publish-btn">
+                        Publish quiz
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block content %}
+
+        <section class="mt-6 flex flex-wrap items-center justify-between gap-3">
+            <div class="inline-flex items-center rounded-md bg-[#131822] border border-borderSubtle px-3 py-1.5 text-xs font-medium text-slate-300"> 3 assignments</div>
+            <form class="flex items-center gap-2">
+                <div class="relative">
+                    <input type="search" placeholder="Search assignments" class="w-44 sm:w-52 rounded-md bg-[#0e1219] border border-borderControl px-3 py-1.5 text-[13px] text-slate-200 placeholder-slate-500 focus:outline-none focus:border-slate-500 transition">
+                </div>
+                <button type="submit" class="inline-flex items-center gap-1.5 rounded-md bg-control hover:bg-[#1e2633] border border-borderControl px-3.5 py-1.5 text-[13px] font-medium text-slate-200 transition cursor-pointer">
+                    <span>Search</span>
+                </button>
+            </form>
+        </section>
+
+        <section class="mt-4 rounded-lg bg-slate-700  border border-['#1e2532'] overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-['#1e2532'] text-[11.5px] font-medium text-slate-400">
+                            <th class="py-3 pl-5 pr-4 w-[40%] font-medium">Assignment</th>
+                            <th class="py-3 px-4 w-[21%] font-medium">Due date</th>
+                            <th class="py-3 px-4 w-[18%] font-medium" >Submission</th>
+                            <th class="py-3 px-4 w-[12%] font-medium">Marks</th>
+                        </tr>
+                    </thead>
+
+
+                    <tbody class="divide-y divide-[#1e2532'] text-[13.5px]">
+                        <tr class="hover:bg-surfaceHover/60 transition-colors">
+                            <td class="py-4 pl-5 pr-4">
+                                <div class="font-medium text-slate-100">Lorem ipsum dolor sit.</div>
+                                <div class="mt-0.5 text-xs text-slate-500">C language</div>
+                            </td>
+                            <td class="py-4 px-4 whitespace-nowrap">
+                                <div class="font-medium text-slate-100">06 Oct 2026</div>
+                                <div class="mt-0.5 text-xs text-slate-500">8:52 PM</div>
+                            </td>
+                            <td class="py-4 px-4 whitespace-nowrap text-slate-200">
+                                6 received
+                            </td>
+                            <td class="py-4 px-4 whitespace-nowrap text-slate-200">
+                                100
+                            </td>
+                            <td class="py-4 pl-4 pr-5 text-right whitespace-nowrap">
+                                <button type="button" class="inline-flex items-center justify-center rounded-md bg-control hover:bg-[#212937] border border-borderControl px-3.5 py-1.5 text-xs font-medium text-slate-200 transition cursor-pointer">
+                                    Review
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-surfaceHover/60 transition-colors">
+                            <td class="py-4 pl-5 pr-4">
+                                <div class="font-medium text-slate-100">Lorem ipsum dolor sit.</div>
+                                <div class="mt-0.5 text-xs text-slate-500">python</div>
+                            </td>
+                            <td>
+                                <div class="font-medium text-slate-100">10 Oct 2026</div>
+                                <div class="mt-0.5 text-xs text-slate-500">8:50 PM</div>
+                            </td>
+                            <td class="py-4 px-4 whitespace-nowrap text-slate-200">
+                                0 received
+                            </td>
+                            <td class="py-4 px-4 whitespace-nowrap text-slate-200">
+                                100
+                            </td>
+                            <td>
+                                <button type="button" class="inline-flex items-center justify-center rounded-md bg-control hover:bg-[#212937] border border-borderControl px-3.5 py-1.5 text-xs font-medium text-slate-200 transition cursor-pointer">
+                                    Review
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr class="hover:bg-surfaceHover/60 transition-colors">
+                            <td  class="py-4 pl-5 pr-4">
+                                <div class="font-medium text-slate-100">Lorem ipsum dolor sit.</div>
+                                <div class="mt-0.5 text-xs text-slate-500"> digital marketing</div>
+                            </td>
+                            <td>
+                                <div class="font-medium text-slate-100">17 Oct 2026</div>
+                                <div class="mt-0.5 text-xs text-slate-500">8:00 PM</div>
+                            </td>
+                            <td class="py-4 px-4 whitespace-nowrap text-slate-200">
+                                6 received
+                            </td>
+                            <td class="py-4 px-4 whitespace-nowrap text-slate-200">
+                                100
+                            </td>
+                            <td>
+                                <button type="button" class="inline-flex items-center justify-center rounded-md bg-control hover:bg-[#212937] border border-borderControl px-3.5 py-1.5 text-xs font-medium text-slate-200 transition cursor-pointer">
+                                    Review
+                                </button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+
+</body>
+
+</html>
+{% endblock content %}

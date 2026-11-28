@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block layout %}
+<div class="flex min-h-screen w-full overflow-x-hidden bg-[#0d1117]">
+
+    {% include "snippet/Menubar.html" %}
+
+    <div class="flex-1 flex flex-col min-w-0 transition-all duration-300">
+        
+        <header class="h-16 bg-[#11161c] border-b border-[#262e39] px-6 flex items-center justify-between sticky top-0 z-30">
+            <div class="flex items-center gap-4">
+                <button
+                    id="headerLogoBtn"
+                    onclick="toggleSidebar()"
+                    type="button"
+                    class="flex items-center gap-2.5 text-white hover:opacity-85 transition cursor-pointer focus:outline-none"
+                    title="Open Menu"
+                >
+                    <svg class="text-emerald-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M 12 21 A5 5 0 0 1 16 19" />
+                        <path d="M 12 5 A5 5 0 0 0 8 3" />
+                        <path d="M 16 19 L 20.001 19" />
+                        <path d="M 16 3.002 A5 5 0 0 0 12 5" />
+                        <path d="M 2 17 A2 2 0 0 0 3.999 19" />
+                        <path d="M 2 5 L 2 17" />
+                        <path d="M 20.001 19 A2 2 0 0 0 22 17" />
+                        <path d="M 20.001 3 L 16 3.002" />
+                        <path d="M 22 17 L 22 5" />
+                        <path d="M 3.999 19 L 8 19" />
+                        <path d="M 4 3 A2 2 0 0 0 2 5" />
+                        <path d="M 8 19 A5 5 0 0 1 12 21" />
+                        <path d="M 8 3 L 4 3" />
+                        <path d="M12 5v16" />
+                        <path d="M22 5 A2 2 0 0 0 20.001 3" />
+                    </svg>
+                    <span class="text-xl font-bold tracking-tight">vision<span class="text-emerald-400">.</span></span>
+                </button>
+
+                <h1 class="text-sm font-medium text-slate-400 hidden sm:block">
+                    {% block header_title %}Workspace{% endblock header_title %}
+                </h1>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button type="button" class="relative p-2 text-slate-400 hover:text-white transition">
+                    <i class="fa-regular fa-bell text-lg"></i>
+                    <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-emerald-500 rounded-full"></span>
+                </button>
+
+                <div class="flex items-center gap-3 pl-4 border-l border-[#262e39]">
+                    <div class="text-right hidden sm:block">
+                        <p class="text-sm font-medium text-white leading-none">{{ user.username|default:"User" }}</p>
+                        <p class="text-xs text-blue-300 capitalize mt-1">{{ user.role|default:"Student" }}</p>
+                    </div>
+                    <div class="w-9 h-9 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center font-semibold text-sm uppercase">
+                        {{ user.username|slice:":1"|default:"V" }}
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="flex-1 p-6">
+            {% block page %}{% endblock page %}
+        </main>
+    </div>
+
+</div>
+{% endblock layout %}
