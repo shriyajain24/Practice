@@ -9,6 +9,6 @@ writePassword.addEventListener("click", function () {
     } else {
         password.type = "password";
         writePassword.classList.replace("fa-eye", "fa-eye-slash");
-    }
+    }  
 
 });
