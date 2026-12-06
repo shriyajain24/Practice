@@ -44,3 +44,13 @@ def subject_detail(request, subject_id):
         'assignments': assignments,
     }
     return render(request, 'courses/subject_detail.html', context)
+
+def facultyquiz(request, subject_id):
+    subject = get_object_or_404(Subject, id=subject_id)
+    assignments = subject.assignments.all()
+
+    context = {
+        'subject': subject,
+        'assignments': assignments,
+    }
+    return render(request, 'courses/facultyquiz.html', context)
